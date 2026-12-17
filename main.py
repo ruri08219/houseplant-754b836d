@@ -12,7 +12,7 @@ import sys
 LINE = (
     "Seven days I've been drooping at you. You saw me. "
     "You walked past me to the fridge. "
-    "I've been left on read \u2014 in person."
+    "Left on read \u2014 in person."
 )
 
 # Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 160
@@ -31,6 +31,8 @@ def check_gate(text: str) -> None:
         raise ValueError("entry is only white space")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing space")
 
 
 def main() -> int:
